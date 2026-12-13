@@ -1,0 +1,2 @@
+# The WingPeople Foundation
+This is the website for The WingPeople Foundation. The WingPeople Foundation is a 100% free dedicated operation to educate people on how to ship & managed your friends relationships. The carefully crafted and reviewed course is designed to prepare you to go out into the great unknowns and last out a relationship as long as possible as good as possible. Here, you will also be taught when to step back or when to just let them cook.
