@@ -4,7 +4,7 @@ body{margin:0;padding:2.2rem 1rem;color:var(--ink);font:18px/1.7 "IM Fell Englis
 .sheet{max-width:780px;margin:0 auto;padding:2.2rem 2.6rem 1.4rem;position:relative;
     background:radial-gradient(ellipse at 50% 40%, transparent 55%,rgba(150,115,50,.28)100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--paper);
-    box-shadow:0.1px 2px rgbs(50,40,10,.4),0 14px 34px rgba(60,40,10,.35),inset 0 0 60px rgba(160,120,50,.18);border-radius:2px;min-height:80vh}
+    box-shadow:0.1px 2px rgba(50,40,10,.4),0 14px 34px rgba(60,40,10,.35),inset 0 0 60px rgba(160,120,50,.18);border-radius:2px;min-height:80vh}
     header{text-align:center;border-bottom:3px double var(--rule);padding-bottom:.9rem;margin-bottom:1.6rem}
     .mast{text-decoration:none;color:var(--ink);display:block}
     .mast h1{font-family:"IM Fell English SC",serif;font-weight:400;font-size:2.2rem;letter-spacing:.06em;margin:0;line-height:1.2}
@@ -20,16 +20,16 @@ body{margin:0;padding:2.2rem 1rem;color:var(--ink);font:18px/1.7 "IM Fell Englis
     .card:hover{transform:translateY(-2px) rotate(-.2deg)}
     .card b{font-family:"IM Fell English SC",serif;font-weight:400;font-size:1.3rem;display:block}
     .card small{color:var(--faded);font-style:italic}
-    .toc{list-style:none;padding:0;counter-reset:1}
-    .toc li{counter-increment:1;border-bottom:1px dotted var(--rule);padding:.4rem 0;display:flex;gap:.6rem}
-    .toc li:before{content:counter(1) ".";color:var(--faded);width:1.6rem}
+    .toc{list-style:none;padding:0;counter-reset:lesson}
+    .toc li{counter-increment:lesson;border-bottom:1px dotted var(--rule);padding:.4rem 0;display:flex;gap:.6rem}
+    .toc li:before{content:counter(lesson) ".";color:var(--faded);width:1.6rem}
     .toc a{flex:1;text-decoration:none;color:var(--ink)}.toc a:hover{text-decoration:underline}
     .tick{color:var(--oxblood);font-size:1.2rem}
     .btn{display:inline-block;font:inherit;font-variant:small-caps;letter-spacing:.1em;font-size:1.05rem;padding:.35rem 1.3rem;margin:.4rem .4rem .4rem 0;background:transparent;color:var(--oxblood);border:2px solid var(--oxblood);border-radius:2px;cursor:pointer;text-decoration:none}
     .btn:hover{background:var(--oxblood);color:var(--paper)}.btn.off{opacity:.4;pointer-events:none}
     input[type=text],input[type=email]{font:inherit;width:100%;padding:.3rem .2rem;background:transparent;border:0;border-bottom:1px solid var(--ink);margin:.2rem 0 1rem;outline:0}
     label{font-variant:small-caps;letter-spacing:.08em}
-    iframe,vieo{width:100%;aspect-ratio:16/9;border:6px solid #fffaf0;box-shadow:0 2px 8px rgba(60,40,10,.45);background:#000;margin:.6rem 0 1rem;transform:rotate(-.25deg)}
+    iframe,video{width:100%;aspect-ratio:16/9;border:6px solid #fffaf0;box-shadow:0 2px 8px rgba(60,40,10,.45);background:#000;margin:.6rem 0 1rem;transform:rotate(-.25deg)}
     .q{margin:1.2rem 0;padding-bottom:.6rem;border-bottom:1px dotted var(--rule)}
     .q label{font-variant:normal;letter-spacing:0;display:block;cursor:pointer;padding:.1rem 0}
     .q input{accent-color:var(--oxblood);margin-right:.5rem}
@@ -47,3 +47,6 @@ body{margin:0;padding:2.2rem 1rem;color:var(--ink);font:18px/1.7 "IM Fell Englis
     .small{font-size:.8rem;color:var(--faded);margin-top:1rem}
     @media print{body{background:#fff;padding:0}.sheet{box-shadow:none;background:#fff;padding:0}header,footer,.noprint{display:none}}
     @media(max-width:560px){.sheet{padding:1.2rem 1rem}.mast h1{font-size:1.6rem}}
+    .lic{display:block;width:100%;height:auto;margin:1rem auto;border:6px solid #fffaf0;box-shadow:0 3px 14px rgba(60,40,10,.5)}
+    .locked{color:var(--faded);font-style:italic}
+    .note{background:rgba(122,46,46,.08);border-left:3px solid var(--oxblood);padding:.4rem .9rem;font-style:italic;margin:1rem 0}
