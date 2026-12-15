@@ -5,4 +5,4 @@ Disclaimer - AI was used for debugging and app.js as I'm not very good at JavaSc
 
 ## Deploying with GitHub Pages
 
-The site is deployed automatically with GitHub Pages whenever changes are pushed to `main`. You can also start a deployment from the **Actions** tab with the **Deploy to GitHub Pages** workflow. Once the first deployment finishes, the live site URL is available in the workflow run and the repository's **Settings → Pages**.
+Before the first deployment, enable GitHub Pages in **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. After that, the site deploys automatically whenever changes are pushed to `main`. You can also start a deployment from the **Actions** tab with the **Deploy to GitHub Pages** workflow. Once the first deployment finishes, the live site URL is available in the workflow run and **Settings → Pages**.
