@@ -10,19 +10,22 @@ window.SITE = {
     defaultMinSeconds: 20,
     retryMinutes: 10,
     license: {
-        file: "certificate.png",
-        name: { x: .5, y: .50, size: .070, font: "Caveat", color: "#33261a", maxWidth: .7 },
-        course: { x: .5, y: .62, size: .032, font: "IM Fell English", italic: true, color: "#33261a", maxWidth: .7 },
-        date: { x: .5, y: .80, size: .024, font: "IM Fell English", color: "#332261a"},
-        number: { x: .93, y: .94, size: .016, font: "IM Fell English", color: "#7b6650", align: "right" }
-    }
+        file: "certificate.png", //certif image yaya
+        back: "certificate-back.png",
+        photo: { x: .7314, y: .5235, r: .2043},
+        name: { x: .080, y: .358, size: .034, weight: 600, color: "#0b1f4d", maxWidth: .358, base: "middle" },
+        id: { x: .242, y: .745, size: .021, color: "#ffffff", spacing: .002, maxWidth: .30 },
+        cls: { x: .213, y: .8185, size: .033, color: "#ffffff", maxWidth: .38},
+        date: { x: .370, y: .901, size: .046, color: "#ffffff", maxWidth: .33}
+    },
 };
 
 window.COURSES = [
     {
         id: "the-art-of-shipping",
         title: "The Art of Shipping",
-        blurb: "A first course in spotting sparks, making introductions, and not being a weird bum about it.",
+        blurb: "A first course in spotting sparks, making introductions, and not being a weird bum about it. Complete this for a Class D license",
+        licenseClass: "D",
         passMark: 70,
         lessons: [
             {
@@ -111,6 +114,52 @@ window.COURSES = [
                 answer: 1,
                 why: "The 2 couples are the most affected and central of it all here. They should decide what's next. You will learn about preventing civil wars in schools and fighting against it if it is inevitable."
             }
+        ]
+    },
+    {
+        id: "advanced-shipping",
+        title: "Advanced Shipping",
+        blurb: "The advanced methods of shipping. Complete this for a Class C license.",
+        requires: "the-art-of-shipping",
+        licenseClass: "C",
+        passMark: 80,
+        lessons: [
+            {
+                id: "as-intro",
+                title: "Introduction",
+                video: "",
+                minSeconds: 20,
+                text:`
+                <p style="white-space: pre-wrap;"><em>In this course, you will learn more advanced shipping methods. After completing this course, you will be ranked up to a Class C license after review. This course will have many more lessons and a more enduring test.</em></p>
+                `
+            },
+            {
+                id: "strategic-absence",
+                title: "Stratetic Absense",
+                video: "",
+                minSeconds: 67,
+                text:`
+                <p style="white-space: pre-wrap;"><em>'Stratetic Absence' is the art of creating an unplanned-feeling window so the 2 people can have 1 on 1 time, right after you've helped them find a comfortable conversational point. It works because even close friends tend to hold back, or make the person perform slugishly if someone is watching them, especially if the person is a known WingPerson, which we also get into this course about secricy. 
+                
+                Timing the exit, your golden rule, never leave during an awkward silence or after you say something corny like "You two talk!". that puts them on the spot and delivers a blow on your chance of successfully shipping them. You should instead stay in the conversation just long enough to bring up a topic they both care about or get them laughing together. The second they start talking directly to each othr without looking at you for validation, thats your cue to step away and go do whatever you want to do. 
+                
+                Your exit needs to feel completely routine so neither of them feels abandoned or set up. If you can't find a good timed exit with too much time passing, instead, make something up to go away. For example, "I'm going to grab a drink / water, do either of you want anything?" is a good way to stall and hang out at the stand / where ever you buy it for 10-ish minutes.
+                Another example is that you can spot someone else you know across the room / area or wtv and say "Hold that thought!", and run away to whoever that is before they leave and don't comeback again. Yup, methods...
+                
+                Rejoining casually is a lot of hard stuff, if they are really deep in their conversation, let them be and just, leave their drinks or somthing and dissapear. If the energy feels warm or relax is also a sign that you shouldn't join back in. For this method, you would most likely NOT join back in, but if you decide to do join back in, you should try and do it without killing the mood or something like that. To join back in casually, don't interrupt or ask, "What did I miss?", that is insta kaboom. If you feel the need to still listen in to their conversations if you're nosy, then do it in an ethical way, yea.
+                
+                Some mistakes that can give it away is leaving too abruptly, like jumping up mid-scentence or making eye contact with one of them as you walk away, this signals that you're trying to play matchmaker. If they catch you, its okay, just teleport away :).</em></p>
+                `
+            },
+            {
+                id: "controlled-scarcity",
+                title: "Controlled Scarcity",
+                video: "",
+                minSeconds: "60",
+                text:`
+                <p style="white-space: pre-wrap;"><em> placeholderplaceholder </em></p>
+                `
+            },
         ]
     }
 ];
