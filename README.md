@@ -1,4 +1,23 @@
 # The WingPeople Foundation
 This is the website for The WingPeople Foundation. The WingPeople Foundation is a 100% free dedicated operation to educate people on how to ship & managed your friends relationships. The carefully crafted and reviewed course is designed to prepare you to go out into the great unknowns and last out a relationship as long as possible as good as possible. Here, you will also be taught when to step back or when to just let them cook.
 
-Disclaimer - AI was used for debugging and app.js as I'm not very good at JavaScript and I'm still in the process at learning the languages here. Though I do know a bit more CSS than JavaScript. AI was also used to make github deployments.
+## Features
+- Cool licenses
+- Learn the art of shipping!
+- And join the cool cause!
+
+## Roadmap of doom
+[x] = done    [-] = partial   [ ] = nothing, nada
+
+- [ ] Add logins
+- [-] Licenses!
+- [ ] Worldwide system of WingPeople
+- [ ] Cool database + established officers
+
+##Cool pics
+
+![alt text](<Screenshot 2026-12-16 064504.png>)
+![alt text](<Screenshot 2026-12-16 152912.png>)
+![alt text](<Screenshot 2026-12-15 070146.png>)
+
+**Disclaimer** - AI was used for debugging and app.js as I'm not very good at JavaScript and I'm still in the process at learning the languages here. Though I do know a bit more CSS than JavaScript. AI was also used to make github deployments.
