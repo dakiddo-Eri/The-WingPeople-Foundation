@@ -1,21 +1,22 @@
 (() => {
   const C = window.COURSES || [], SITE = window.SITE || {}, LC = SITE.license || {};
   const app = document.getElementById('app'), who = document.getElementById('who');
-  let S = { user: null, done: {}, spent: {}, lock: {}, licenses: [], next: '#/' }, tick = null, cur = null, storageWarningShown = false;
+  let S = { user: null, done: {}, spent: {}, lock: {}, licenses: [], next: '#/' }, tick = null, cur = null, saveWarningShown = false;
   try { Object.assign(S, JSON.parse(localStorage.getItem('wingpeople') || '{}')); }
   catch (e) { console.error('Could not load saved progress.', e); window.alert('Saved progress could not be loaded. The app will start with fresh progress.'); }
   const save = () => {
-    try { localStorage.setItem('wingpeople', JSON.stringify(S)); storageWarningShown = false; }
+    try { localStorage.setItem('wingpeople', JSON.stringify(S)); saveWarningShown = false; }
     catch (e) {
-      if (!storageWarningShown) {
+      if (!saveWarningShown) {
         console.error('Could not save progress.', e);
         window.alert('Your progress could not be saved in this browser. Check your storage settings or available space.');
-        storageWarningShown = true;
+        saveWarningShown = true;
       }
     }
   };
   const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const key = l => l.id || l.title, course = id => C.find(c => c.id === id), doneList = c => S.done[c.id] || [];
+  const quizList = c => Array.isArray(c.quiz) ? c.quiz : [];
   const isDone = (c, l) => doneList(c).includes(key(l)), allDone = c => c.lessons.every(l => isDone(c, l));
   const open = (c, i) => c.lessons.slice(0, i).every(l => isDone(c, l));
   const licOf = c => S.licenses.find(x => x.course === c.id && x.name === S.user?.name);
@@ -43,21 +44,21 @@
       <label>Email (optional)</label><input type="email" name="email"><button class="btn">Enter the Academy</button></form>
       <p class="small">Your progress is kept in this web browser on this device.</p>`,
 
-    course: c => { const lic = licOf(c), quizCount = Array.isArray(c.quiz) ? c.quiz.length : 0;
+    course: c => { const lic = licOf(c), quiz = quizList(c);
       if (needs(c)) return `<p class="crumbs"><a href="#/">Courses</a> › ${h(c.title)}</p><h2 class="title">${h(c.title)}</h2><p class="note">This course is locked. First earn the license for “${h(course(c.requires).title)}”.</p><a class="btn" href="#/course/${c.requires}">Go to that course</a>`;
       return `<p class="crumbs"><a href="#/">Courses</a> › ${h(c.title)}</p><h2 class="title">${h(c.title)}</h2><p class="lede">${h(c.blurb)}</p>
       <h3>Lessons</h3><ul class="toc">${c.lessons.map((l, i) => `<li>${open(c, i) ? `<a href="#/course/${c.id}/lesson/${i}">${h(l.title)}</a>` : `<span class="locked">${h(l.title)} — finish the previous lesson first</span>`}${isDone(c, l) ? '<span class="tick">✓</span>' : ''}</li>`).join('')}</ul>
       <h3>Licensing Examination</h3>${lic ? `<p>You hold this license.</p><a class="btn" href="#/license/${lic.code}">View License</a>`
-        : quizCount ? `<p class="small">${c.quizSize || quizCount} questions · ${c.passMark || 70}% to pass${allDone(c) ? '' : ' · read every lesson first'}</p><a class="btn ${allDone(c) ? '' : 'off'}" href="#/course/${c.id}/test">Sit the Examination</a>`
+        : quiz.length ? `<p class="small">${c.quizSize || quiz.length} questions · ${c.passMark || 70}% to pass${allDone(c) ? '' : ' · read every lesson first'}</p><a class="btn ${allDone(c) ? '' : 'off'}" href="#/course/${c.id}/test">Sit the Examination</a>`
         : '<p class="note">The licensing examination is not available yet.</p>'}`; },
 
     lesson: (c, i) => { const l = c.lessons[i]; if (!l) return views.nf();
       return `<p class="crumbs"><a href="#/">Courses</a> › <a href="#/course/${c.id}">${h(c.title)}</a> › Lesson ${i + 1}</p><h2 class="title">${h(l.title)}</h2>${embed(l.video)}<div>${l.text || ''}</div>
       <p style="margin-top:1.6rem">${i > 0 ? `<a class="btn" href="#/course/${c.id}/lesson/${i - 1}">‹ Previous</a>` : ''}<a class="btn off" href="#" id="doneBtn" data-act="done" data-c="${c.id}" data-i="${i}" data-label="${i < c.lessons.length - 1 ? 'Finished · Next ›' : 'Finished · Complete Lessons'}">…</a></p>`; },
 
-    test: c => { if (!Array.isArray(c.quiz) || !c.quiz.length) return views.nf(); const lock = S.lock[c.id] || 0;
+    test: c => { const quiz = quizList(c); if (!quiz.length) return views.nf(); const lock = S.lock[c.id] || 0;
       if (lock > Date.now()) return `<p class="crumbs"><a href="#/course/${c.id}">${h(c.title)}</a></p><h2 class="title">Please Wait</h2><p class="note">You may sit the examination again in about ${Math.ceil((lock - Date.now()) / 60000)} minute(s). Use the time to review the lessons.</p><a class="btn" href="#/course/${c.id}">Review Lessons</a>`;
-      cur = { cid: c.id, qs: shuffle(c.quiz).slice(0, c.quizSize || c.quiz.length).map(q => ({ q, opts: shuffle(q.options.map((t, i) => ({ t, i }))) })) };
+      cur = { cid: c.id, qs: shuffle(quiz).slice(0, c.quizSize || quiz.length).map(q => ({ q, opts: shuffle(q.options.map((t, i) => ({ t, i }))) })) };
       return `<p class="crumbs"><a href="#/course/${c.id}">${h(c.title)}</a> › Examination</p><h2 class="title">Licensing Examination</h2>
       <form data-act="grade" data-c="${c.id}">${cur.qs.map((x, n) => `<div class="q"><b>${n + 1}. ${h(x.q.q)}</b>${x.opts.map(o => `<label><input type="radio" name="q${n}" value="${o.i}" required>${h(o.t)}</label>`).join('')}</div>`).join('')}<button class="btn">Hand in my paper</button></form>`; },
 
@@ -113,7 +114,7 @@
     clearInterval(tick); who.innerHTML = S.user ? `Signed in as ${h(S.user.name)} · <a href="#" data-act="signout">sign out</a>` : '<a href="#/signup">Sign in</a>';
     const [, a, b, c2, d] = location.hash.split('/'); const c = course(b);
     if ((a === 'course' && (c2 === 'lesson' || c2 === 'test') || a === 'licenses' || a === 'license') && !S.user) { S.next = location.hash; save(); location.hash = '#/signup'; return; }
-    if (a === 'course' && c && (c2 === 'lesson' || c2 === 'test') && (needs(c) || (c2 === 'lesson' && !open(c, +d)) || (c2 === 'test' && (!allDone(c) || !Array.isArray(c.quiz) || !c.quiz.length)))) { location.hash = '#/course/' + c.id; return; }
+    if (a === 'course' && c && (c2 === 'lesson' || c2 === 'test') && (needs(c) || (c2 === 'lesson' && !open(c, +d)) || (c2 === 'test' && (!allDone(c) || !quizList(c).length)))) { location.hash = '#/course/' + c.id; return; }
     let out;
     if (!a) out = views.home(); else if (a === 'signup') out = views.signup(); else if (a === 'licenses') out = views.licenses(); else if (a === 'conduct') out = views.conduct();
     else if (a === 'license') out = views.license(b); else if (a === 'preview') out = views.license('', true);
@@ -139,10 +140,20 @@
   });
   document.addEventListener('submit', e => {
     const f = e.target; if (!f.dataset.act) return; e.preventDefault(); const fd = new FormData(f);
-    if (f.dataset.act === 'signup') { S.user = { name: fd.get('name').trim(), email: fd.get('email') || '' }; save(); const n = S.next || '#/'; S.next = '#/'; location.hash = n; render(); }
+    if (f.dataset.act === 'signup') {
+      const name = String(fd.get('name') || '').trim();
+      if (!name) {
+        const nameInput = f.elements.namedItem('name');
+        nameInput.setCustomValidity('Please enter your name.');
+        nameInput.reportValidity();
+        nameInput.setCustomValidity('');
+        return;
+      }
+      S.user = { name, email: fd.get('email') || '' }; save(); const n = S.next || '#/'; S.next = '#/'; location.hash = n; render();
+    }
     if (f.dataset.act === 'grade') {
       const c = course(f.dataset.c);
-      if (!c || !cur || cur.cid !== c.id || needs(c) || !allDone(c) || !Array.isArray(c.quiz) || !c.quiz.length) { render(); return; }
+      if (!c || !cur || cur.cid !== c.id || needs(c) || !allDone(c) || !quizList(c).length) { render(); return; }
       app.innerHTML = views.result(c, cur.qs.map((_, n) => +fd.get('q' + n))); window.scrollTo(0, 0);
     }
   });

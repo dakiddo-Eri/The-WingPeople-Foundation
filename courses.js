@@ -18,6 +18,23 @@ window.SITE = {
         cls: { x: .213, y: .8185, size: .033, color: "#ffffff", maxWidth: .38},
         date: { x: .370, y: .901, size: .046, color: "#ffffff", maxWidth: .33}
     },
+    conduct: {
+        title: "The WingPeople Code of Conduct",
+        intro: "The prommises every licensed WingPerson keeps. or should be...",
+        rules: [
+            { title: "Nobody gets pushed", text: `<p>You should be helping push the natural process of them falling for each other, not pushing them into each other making them very uncomfortable, which is not very cool.</p>` },
+            { title: "Everyone involved has a want in it", text: `<p>Everyone involved in this, especially the 2 people you're shipping, has a say in this, you should be using your common sense to consider every piece they say.</p>`},
+            { title: "Keep it age wise close", text: `<p>Obviously, NEVER EVER ship an ADULT with a MINOR, that is very bad misconduct and you will definetly lose respect.</p>`},
+            { title: "What's told to you stays with you", text: `<p>If someone tells your a secret, obviously keep it, don't go arround sharing it unless the person who told you the secret said it is ok to do so.</p>`},
+            { title: "Be honest, be kind", text: `<p>Don't lie your way through to ship people, that is a very bad method and can backfire very horribly.</p>`},
+            { title: "No abuse of your license", text: `<p>Do not abuse your license, you are officialy reconized as a member of The WingPeople Foundation, show people that you are part of a good foundation, not a dirty rag.</p>`},
+            { title: "Follow your regional officer", text: `<p>Most regions has an officer, if not, your nearby one (im talking about US, and currently of this making, it assumes so, cuz yea idk i have plans). Follow their orders, but still use your common sense to know what is right and what is wrong.</p>`},
+            { title: "Use common sense, always", text: `<p>Use your common sense, you've probably heard this a lot in the courses, the core of the art of shipping is your common sense, you should know when and what to do based on the situation (jk, but you should know what is right and wrong).</p>`},
+            { title: "Be the one that put it together, not the one that shot it apart", text: "<p>DO NOT split people because you want to and they like each other (unless its a forced, thats a whole different thing), be the one that brings people together, be the one that is cool and try your best.</p>"},
+            { title: "Any violations of these rules will result in review of your license and possible revoke. Any serious offenses, like shipping an adult with a minor, will result in a permanent ban and distinigrationn off our records."}
+        ],
+        closing: ""
+    }
 };
 
 window.COURSES = [
@@ -128,7 +145,7 @@ window.COURSES = [
                 id: "as-intro",
                 title: "Introduction",
                 video: "",
-                minSeconds: 20,
+                minSeconds: 10,
                 text:`
                 <p style="white-space: pre-wrap;"><em>In this course, you will learn more advanced shipping methods. After completing this course, you will be ranked up to a Class C license after review. This course will have many more lessons and a more enduring test.</em></p>
                 `
@@ -155,9 +172,45 @@ window.COURSES = [
                 id: "controlled-scarcity",
                 title: "Controlled Scarcity",
                 video: "",
-                minSeconds: "60",
+                minSeconds: 60,
                 text:`
-                <p style="white-space: pre-wrap;"><em> placeholderplaceholder </em></p>
+                <p style="white-space: pre-wrap;"><em>Controlled Scarcity is a practice of intentionally spacing out how often you bring your 2 people together, rather than inviting them to every single group hangout back-to-back. It prevents them from relying on the group hang out routine, and instead pushes them to invite each other on their own. 
+                
+                For example, if you always organize the hangouts, neither person ever feels the urgency to ask the other out, they assume they'll just see each other at your next event. This is also a good opportunity for you to see if they really like each other. If one of them shows up but the other doesn't, and they get bored or aren't very active in normal circumstances without the other person, then you can MAYBE conclude that that one likes the other one. A brief gap after a really fun interaction also lets the good impression sink in instead of diluting it with constant, low-stakes group time.
+                
+                Anyways, how do you do it? Well, first, you gotta build a strong baseline, make sure they already had at least one or two very super cool and fun plus memorable interactions so there are positive momentum to miss. Plan a casual hangout (with ze group), like watching a game, grabbing lunch, or doing random stuff together idk man 😭, do whatever your group does. Also, naturally only invite one of them, don't hide it, just keep it normal one-on-one or different friend group hangout.
+                
+                Watch for the check-in question, if they person you're hanging out with randomly asks, "Hey, how's Bobby Chen doing?" or "Are they coming later?". Right then and there, you'll know that Bobby (or whoever yo other friend is) is on your friend's mind. At this question, you'll want to respond lightly, like saying, "They couldn't make it today, they're at the skibidi toilet concert, you should shoot them a text, trust." 
+                
+                Here are some mistakes you should avoid, making it feel like exclusion, NEVER and ABSOLUTLEY NEVER, should you leave any of those 2 out of a major event where everyone else in the circle is invited, like going out to Disneyland or a concert or smthing like that. Waiting too long, keep the gap short, a week or two is plenty, waiting months lets the spark die and ya, you fail your mission and we all cry. Playing games or lying, keep your plans genuine, you are simply letting natural life in rhythms create space, not inventing fake drama where you start a civil war.</em></p>
+                `
+            },
+            {
+                id: "civilwar-prevention-basics",
+                title: "Basics of Preventing a Civil War",
+                video: "",
+                minSeconds: 70,
+                text: `
+                 <p style="white-space: pre-wrap;"><em>Preventing a full out civil war... that is a whole subject, a whole genre one has to get into to have the full abilities to be able to prevent your friend groups from turning into oblivion, much worse, school-wide involvement to this civil war. You may think that a civil war will get some drama up and some action, but this is a much more action than drama. This can quickly escalate into a very serious problem which will require more allocation of WingPeople onto your area.
+                 
+                 A "school civil war" over just attempting to ship 2 people usually starts when it starts escalting into public drama, competing teams, or people feeling like th eir privacy is being treated like a spectator sport (most likely the last one).
+                 One example is when 22 friend grouops start rooting for different parings (e.g., Friend A with Person B vs. Person C) and turn it into tug-of-war (this one is kinda outdated, pple have better common sense these days). Another example is screenshots of DMs, very interesting teasing, or making stupid edits, making those 2 feel cornered which is litterally your job to protect the 2 couples (from public n stuff using yo common sense, not physically of course, act on your own thing not this random text plss :3).  
+                 
+                 How do you prevent these shenagans? Never put a ship in a big group chat, class story, or public post. keep matchmaking strictly low profile and offline-ish. You should also AT ALL COST, DO NOT send a screenshot of a DM without the person's permissions, doing so is in violation of 'The WingPeople Code of Conduct', doing so is a very invasion of privacy and will result in an instant revoke of license and perma-ban. Check in the people getting involved (the 2 pple ur shipping), If tings start feeling tense or akward between the 2 friends, well yea, abandon ship! Again, the 2 people are the ones most affected here, they should have the most say in this.
+                 
+                 Lets say a civil war does break out, now what? If drama breaks out over shipping or similiar, your immediate move is to abandon ship and pull the plug on shipping those 2 and apologize directly to the 2 people involved, if your meddling put them in an akward spot. Immediate damage control, own your part with the 2 people involved, apologize, etc. Kill the sides of the narrative, if friends are arguing over who fault or who belongs with whom, refuse to pick a team, say something flat and boring like, "cmon, this is stopid, just drop it bro". If that does not work, contact your nearest officer, this should be your last resort, like people getting spicy and fighting each other or yelling / arguing yea. Before contacting the nearest officer in your area, try to call a ceasefire, explain to them, seperate the spicy people, if that does not work, de-escalate 'em one-on-one, talk to them or smthing, yea. Now, if those don't work just call backup breh, get 16 tough looking men with sunglasses wearing the same outfits. Intimidate your friends and call a ceasefire, if they still don't well, yea, thats a real problem right there.
+                 
+
+                 WE, THE WINGPEOPLE FOUNDATION, DO NOT TAKE ANY RESPONSIBLITY IF ANYTHING BAD HAPPENS BECAUSE OF THESE ABOVE TEXT</em></p>
+                `
+            },
+            {
+                id: "ending-classC",
+                title: "Conclusion",
+                video: "",
+                minSeconds: 20,
+                text:`
+                <p style="white-space: pre-wrap;"><em>Now you've learned the more advanced methods of shipping. I send you off hoping you use these skills you might of totally learned to create the world a better place. The next course will get you a Class D license, but you most likely won't use that, that is for officers which you technically could become. Okay cya!! :3 - Your totally handsome organizer: Nguyen Ngo</em></p>
                 `
             },
         ]
