@@ -4,7 +4,9 @@ This is the website for The WingPeople Foundation. The WingPeople Foundation is 
 ## Features
 - Cool licenses
 - Learn the art of shipping and join the cool cause!
--
+
+## Try here
+https://dakiddo-eri.github.io/The-WingPeople-Foundation/#/
 
 ## Roadmap of doom
 [x] = done    [-] = partial   [ ] = nothing, nada

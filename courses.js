@@ -163,7 +163,7 @@ window.COURSES = [
                 Your exit needs to feel completely routine so neither of them feels abandoned or set up. If you can't find a good timed exit with too much time passing, instead, make something up to go away. For example, "I'm going to grab a drink / water, do either of you want anything?" is a good way to stall and hang out at the stand / where ever you buy it for 10-ish minutes.
                 Another example is that you can spot someone else you know across the room / area or wtv and say "Hold that thought!", and run away to whoever that is before they leave and don't comeback again. Yup, methods...
                 
-                Rejoining casually is a lot of hard stuff, if they are really deep in their conversation, let them be and just, leave their drinks or somthing and dissapear. If the energy feels warm or relax is also a sign that you shouldn't join back in. For this method, you would most likely NOT join back in, but if you decide to do join back in, you should try and do it without killing the mood or something like that. To join back in casually, don't interrupt or ask, "What did I miss?", that is insta kaboom. If you feel the need to still listen in to their conversations if you're nosy, then do it in an ethical way, yea.
+                Rejoining casually is a lot of hard stuff, if they are really deep in their conversation, let them be and just leave their drinks or somthing and dissapear. If the energy feels warm or relax is also a sign that you shouldn't join back in. For this method, you would most likely NOT join back in, but if you decide to do join back in, you should try and do it without killing the mood or something like that. To join back in casually, don't interrupt or ask, "What did I miss?", that is insta kaboom. If you feel the need to still listen in to their conversations if you're nosy, then do it in an ethical way, yea.
                 
                 Some mistakes that can give it away is leaving too abruptly, like jumping up mid-scentence or making eye contact with one of them as you walk away, this signals that you're trying to play matchmaker. If they catch you, its okay, just teleport away :).</em></p>
                 `
@@ -208,11 +208,43 @@ window.COURSES = [
                 id: "ending-classC",
                 title: "Conclusion",
                 video: "",
-                minSeconds: 20,
+                minSeconds: 15,
                 text:`
                 <p style="white-space: pre-wrap;"><em>Now you've learned the more advanced methods of shipping. I send you off hoping you use these skills you might of totally learned to create the world a better place. The next course will get you a Class D license, but you most likely won't use that, that is for officers which you technically could become. Okay cya!! :3 - Your totally handsome organizer: Nguyen Ngo</em></p>
                 `
             },
+        ],
+        quiz: [
+            {
+                q: "What should you do first when a civil war breaks out?",
+                options: ["Recruit more men to counter this", "Abandon ship and pull the plug!", "Jump the leader of the other group"],
+                answer: 1,
+                why: "Do not attempt to jump the leader of the other group, you will just make your cause look bad. Recruiting more men to counter this should be your last resort.",
+            },
+            {
+                q: "Should you give Nguyen some Budak?",
+                options: ["Yes", "Nah, frick him"],
+                answer: 1,
+                why: "'Don't buy strangers Budak' - Nguyen",
+            },
+            {
+                q: "Should you invite the 2 people to every single small event?",
+                options: ["Yes", "Nah"],
+                answer:  1,
+                why: "You can invite them to every single small event, but inviting them to only some of the small events will create scarcity and make them water to see each other. (trust",
+            },
+            {
+                q: "How should you leave a conversation?",
+                options: ["Running away", "Wait for them to get very in the conversation THEN run away", "Distract them THEN run away", "Cry, and THEN run away"],
+                answer: 1,
+                why: "You should wait for them to get into each other in the conversation then you should run away so they won't notice until it's too late."
+            },
+            {
+                q: "How do you rejoin a conversation when they're very focused right now?",
+                options: ["Casually walk in", "Don't join in", "Rejoin and ask, 'What did I miss?'", "Cry because of how sad you are :("],
+                answer: 1,
+                why: "You shouldn't cry, thats not nice. Don't rejoin and say something corny like 'What did I miss?', and casually walking in when they're really focused will break their focus and yeah. Just don't join in if they're focused on each other and let them cook."
+            }
         ]
     }
 ];
