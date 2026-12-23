@@ -2,7 +2,18 @@
   const C = window.COURSES || [], SITE = window.SITE || {}, LC = SITE.license || {};
   const app = document.getElementById('app'), who = document.getElementById('who');
   let S = { user: null, done: {}, spent: {}, lock: {}, licenses: [], next: '#/' }, tick = null, cur = null, saveWarningShown = false;
-  try { Object.assign(S, JSON.parse(localStorage.getItem('wingpeople') || '{}')); }
+  try {
+    const saved = JSON.parse(localStorage.getItem('wingpeople') || '{}');
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      Object.assign(S, saved);
+      S.done = saved.done && typeof saved.done === 'object' && !Array.isArray(saved.done) ? saved.done : {};
+      S.spent = saved.spent && typeof saved.spent === 'object' && !Array.isArray(saved.spent) ? saved.spent : {};
+      S.lock = saved.lock && typeof saved.lock === 'object' && !Array.isArray(saved.lock) ? saved.lock : {};
+      S.licenses = Array.isArray(saved.licenses) ? saved.licenses : [];
+      S.user = saved.user && typeof saved.user === 'object' ? saved.user : null;
+      S.next = typeof saved.next === 'string' ? saved.next : '#/';
+    }
+  }
   catch (e) { console.error('Could not load saved progress.', e); window.alert('Saved progress could not be loaded. The app will start with fresh progress.'); }
   const save = () => {
     try { localStorage.setItem('wingpeople', JSON.stringify(S)); saveWarningShown = false; }
@@ -94,7 +105,9 @@
   }
   function drawLicense(data) {
     const cv = document.getElementById('lic'), bk = document.getElementById('licBack'); if (!cv) return;
-    const fonts = ['400 30px Montserrat', '600 30px Montserrat'].map(f => document.fonts.load(f).catch(() => {}));
+    const fonts = document.fonts && typeof document.fonts.load === 'function'
+      ? ['400 30px Montserrat', '600 30px Montserrat'].map(f => document.fonts.load(f).catch(() => {}))
+      : [];
     Promise.all([Promise.all(fonts), loadImg(LC.file || 'certificate.png'), loadImg(data.photo), loadImg(LC.back || 'certificate-back.png')]).then(([, img, ph, back]) => {
       const W = img ? img.naturalWidth : 1011, H = img ? img.naturalHeight : 639; cv.width = W; cv.height = H; const g = cv.getContext('2d');
       if (img) g.drawImage(img, 0, 0, W, H);
@@ -130,7 +143,23 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-act]'); if (!t || t.tagName === 'FORM') return; e.preventDefault(); const act = t.dataset.act;
     if (act === 'print') window.print();
-    if (act === 'download') { try { document.getElementById(t.dataset.w || 'lic').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'WingPeople-License-' + (t.dataset.w === 'licBack' ? 'back' : 'front') + '.png'; a.click(); }); } catch (err) { alert('Download needs the site to be served over http(s) (GitHub Pages or Live Server), not opened as a file.'); } }
+    if (act === 'download') {
+      try {
+        const canvas = document.getElementById(t.dataset.w || 'lic');
+        if (!canvas || typeof canvas.toBlob !== 'function') throw new Error('Canvas download is unavailable.');
+        canvas.toBlob(b => {
+          if (!b) { alert('The license image is not ready yet. Please try again in a moment.'); return; }
+          const a = document.createElement('a');
+          const url = URL.createObjectURL(b);
+          a.href = url;
+          a.download = 'WingPeople-License-' + (t.dataset.w === 'licBack' ? 'back' : 'front') + '.png';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, 'image/png');
+      } catch (err) {
+        alert('Download needs the site to be served over http(s) (GitHub Pages or Live Server), not opened as a file.');
+      }
+    }
     if (act === 'photo') document.getElementById('photoIn').click();
     if (act === 'rmphoto') { delete S.user.photo; save(); render(); }
     if (act === 'signout') { S.user = null; save(); location.hash = '#/'; render(); }
@@ -159,10 +188,13 @@
   });
   document.addEventListener('change', e => {
     if (e.target.id !== 'photoIn' || !e.target.files[0] || !S.user) return;
+    const file = e.target.files[0];
+    e.target.value = '';
     const rd = new FileReader();
-    rd.onload = () => { const im = new Image(); im.onload = () => { const m = Math.min(im.width, im.height), c = document.createElement('canvas'); c.width = c.height = 400;
+    rd.onload = () => { const im = new Image(); im.onerror = () => alert('That image could not be opened. Please choose a valid JPG, PNG, or other image file.');
+      im.onload = () => { const m = Math.min(im.width, im.height), c = document.createElement('canvas'); c.width = c.height = 400;
       c.getContext('2d').drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, 400, 400); S.user.photo = c.toDataURL('image/jpeg', .85); save(); render(); }; im.src = rd.result; };
-    rd.readAsDataURL(e.target.files[0]);
+    rd.readAsDataURL(file);
   });
   window.addEventListener('hashchange', render); render();
 })();

@@ -19,7 +19,7 @@ https://dakiddo-eri.github.io/The-WingPeople-Foundation/#/
 - [x] Courses courses courses!
 - [ ] Me being able to manage pple's licenses
 
-##Cool pics
+## Cool pics
 
 ![alt text](<Screenshot 2026-12-16 064504.png>)
 ![alt text](<Screenshot 2026-12-16 152912.png>)
