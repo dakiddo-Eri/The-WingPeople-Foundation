@@ -355,5 +355,75 @@ window.COURSES = [
                 why: "You've better have gotten that right..."
             }
         ]
+    },
+    {
+        id: "final-exam",
+        title: "Final Exam",
+        blurb: "The Final Exam of Doom",
+        licenseClass: "A",
+        passMark: 85,
+        lessons: [
+            {
+                id: "prep",
+                title: "Prep or smthing idk",
+                video: "",
+                minSecond: 15,
+                text:`
+                <p style="white-space: pre-wrap;"><em>It may occur to you, that this is the one and only tab. Why? Because this Final Exam will be the gruelist, saddest, most statistically impossible Exam you have ever taken. So, I hope you got this?? Yea, also no AI, your WIFI router will be banned from the website if AI use is detected, and don't think using a VPN will work, it will block you at the END of the Exam so you will be tortued then not able to recieve the license. And yea, Class A license is reserved for only the best of the best, so buii!
+                
+                I warn you, these questions, you have not been learning, not been studying for, this is not for the weak minded...</em></p>
+                `
+            }
+        ],
+        quiz: [
+            {
+                q: "Who is a WingPerson and what is their purpose?",
+                options: ["To ship people together at all cost", "To ship people", "All of the options above and below"],
+                answer: 1,
+                why: "You shouldn't ship people at all cost, but you should still ship people just not at all costs.",
+            },
+            {
+                q: "Who is the Founder of The WingPeople Foundation?",
+                options: ["Nguyen V. Ngo", "Elon Musk", "Bobby Chen", "Charles Bunderson", "Rosy Baracha"],
+                answer: 0,
+                why: "You better have gotten that right..."
+            },
+            {
+                q: "How do pigs fly?",
+                options: ["Yes", "They don't", "No correlation to The WingPeople Foundation", "All of the above"],
+                answer: 0,
+                why: "Pigs fly, they can't fly and not fly at the same time."
+            },
+            {
+                q: "How do you cook steak?",
+                options: ["Just cook it", "Put butter in pan, slam the oven max up, throw in the steak, shut it up, and let it sit there for 60 minutes", "Put butter in pan, slam the oven temp to medium, shut it up, let it sit for 40 minuts", "Son, just get a flamethrower and burn that stake open", "Hire Gordon Ramsey to cook it for you", "Rage quit"],
+                answer: 3,
+                why: "Watch your grammer..."
+            },
+            {
+                q: "Translate the following phrase: 'As the skibidi sigma boii of the great Toilet Empire, I declare War on the no-rizz not-sigma, can't mog, no Latina Baddie, United States of America. From my times as a young skibidi sigma rizzing boii, I've yearned for the mogging of Kings, where I can mog everyone I see, mog them non-latinas, no butt bums.'",
+                options: ["I'm tired boss...", "As the King of the Great Empire, I declare war on the United States of America. From my times as a young child, I've yearned to gain power over those ruthless Kings who keeps allll the powers to themselves.", "As the Prime Minister of the Great Empire, I declare war on the United States of America. From my times as a young child, I've yearned to gain power over those ruthless Kings who keeps allll the powers to themselves.", "What is this son? 😭"],
+                answer: 2,
+                why: "If you got it right! You officialy understand a new language! If you didn't get this right, son, what are you doing, go do this course again..."
+            },
+            {
+                q: "Should you try and ship somebody by planning something so they somehow 'acidently' meet up?",
+                options: ["No, this is a bad way and can backfire on you very quickly", "Yes, this is a good way to ship people together", "No, doing this may create unseen variables that could cause a civil war", "Yes, this is a good way to force them to get together"],
+                answer: 1,
+                why: "This is a good way to get people together, but it also shouldn't be a way to FORCE people together."
+            },
+            {
+                q: "Should you let someone borrow your WingPeople Licence for 1 day?",
+                options: ["No, they could lose it and that is too risky", "No, you shouldn't give your licenses to other people", "Yes, it is very harmless and nothing can happen", "Yes, as long as they promise only that day for a 'temmporary pass'"],
+                answer: 1,
+                why: "Definetly don't give your personal information to other people, well, unless you want to or something, its not like The WingPeople Foundation is nation-wide established..."
+            },
+            {
+                q: "What is '4+50-7883+347865-388591 * 3578854(x) * 494 > 39827(x) + 262 - 32 x/x * 2124'",
+                options: ["YOU MF HOW AM I SUPPOSED TO KNOW", "Erm, I used ChatGPT!", "x < 0.00000000O5935014446191848", "x > 1", "x < 1", "x < 0.0000008717O82047152"],
+                answer: 0,
+                why: "Yea if you got this right, yea noice, you arent supposed to know... unless you did all that math... if you did all that math im so sorry bro 😔",
+            }
+        ]
     }
 ];
