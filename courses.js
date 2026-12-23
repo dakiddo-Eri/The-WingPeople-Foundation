@@ -244,6 +244,115 @@ window.COURSES = [
                 options: ["Casually walk in", "Don't join in", "Rejoin and ask, 'What did I miss?'", "Cry because of how sad you are :("],
                 answer: 1,
                 why: "You shouldn't cry, thats not nice. Don't rejoin and say something corny like 'What did I miss?', and casually walking in when they're really focused will break their focus and yeah. Just don't join in if they're focused on each other and let them cook."
+            },
+            {
+                q: "Should you leave 1 of them out for the upcoming concert?",
+                options: ["Yes", "No"],
+                answer: 1,
+                why: "Do NOT keep one of them out of a major event. That is how they feel left out."
+            }
+        ]
+    },
+    {
+        id: "leadership-war-stuff",
+        title: "Leadership & War Stuff",
+        blurb: "A cool course where you can become an officer and get a Class B license. Here, you will learn about leadership and civil war stuff.",
+        licenseClass: "B",
+        passMark: 80,
+        lessons: [
+            {
+                id:"introB",
+                title: "Introduction",
+                video: "",
+                minSeconds: 10,
+                text:`
+                <p style="white-space: pre-wrap;"><em> Hello my good WingPeople, in this course, you will learn how to lead as an officer and you will get your Class B license. The test at the end of the course will definetly be much much harder to make sure you know what you're doing. If you use ChatGPT or an LLM, well, that's your fault, you'll just get fried by me.</em></p>
+                `
+            },
+            {
+                id:"leadershipstuff",
+                title: "Leadership Stuff",
+                video: "",
+                minSeconds: 40,
+                text:`
+                <p style="white-space: pre-wrap;"><em>Leadership is a skill much needed if you want to become an officer of The WingPeople Foundation. You need the skill of Leadership in order to lead your WingPeople peers.
+                
+                When you're leading people, you need to make sure you're a good example, not a little bum who plays GTA 6 in their officeer every day. For example, make sure all your decisions are transparent. Transparent decisions makes sure your people understand what you are doing and can better support you.
+                
+                You also shouldn't be doing all the work, hand off tasks to some of your people, this helps them build decision makeing skills and independency, makeing sure that if you aren't there, they can still operate on their own.
+                
+                People value their freedom, don't censor them, unless it is like a speech or something important like that. Also, do NOT punish little and small honest mistakes. This builds some trust for you.
+                
+                If you mess something up, apologize, admit if you did it, follow on your commitments, and build trust, not popularity through some crackhead stuff.
+                
+                Lead with your strengths, and try to work on your weaknesses. Not everybody is perfect, most especially leads. Pause before reacting, get details upon your numbers before doing anything.
+                
+                Get a lot of feedback from your people. Know what they want, know what they don't want.</em></p>
+                `
+
+            },
+            {
+                id: "common-sense",
+                title: "Common Sense",
+                video: "",
+                minSeconds: 40,
+                text:`
+                <p style="white-space: pre-wrap;"><em> In this kind of role, common sense is a really important concept. You may know important sense, but it is important that you know other common sense related stuff.
+                
+                Anticipating outcomes, you must know how to reconize how one action can lead to another before acting, For example, knowing that leaving perishable food out leads to spoilage, or too much money can lead you to debt, then homelessness. You must also look past immediate results to consider unintended ripple effects, such as realizing that talking a shortcut on programming a platform, will result in extra programming work later.
+                
+                Reading your environment, pay attention to your surroundings rather than acting on autopilot. Examples include looking both ways before crossing a stree, stepping aside so otheres can exit an elevator first, and not blocking doorways or walkways with your feet straight out or something like that. You must also be able to reconize basic physical hazards without needing formal instruction, such as using oven mitts for hot pans, checking the weather before heading out, or keeping a safe distance from unpredictable traffic.
+                
+                Social awareness, this one is important for the field of being a WingPerson, you must understand h ow your behavior affects the people arround you. Simple habits like cleaning up after yourself in public spaces and avoiding playing loud audio on speaker on a public transportation vehicle are some examples of good habits that supports good social awareness. You should also be able to spot whether someone is giving uncomfortableness about something. If they look around a lot or give very short answers and not engaging very much in the conversatin, that is your sign that they don't want to be in that conversatin. Also avoid checking your phone during a serious conversation unless it is an absolute emergency like WW3 started or some guy with a 16 feet shotgun is in a building.
+                
+                Self regulation and accountability, know your limits and reconize when a task requires specialized expertise rather than putting on a blindfold and doing 3 spinsies and flipping a coin to decide your choices. Learn from your experiences, adjust your choices based on some of your pasat mistakes instead of doing the same thing again and again that consistently produces bad results.
+                </em></p>
+                `
+            },
+            {
+                id: "organize-shipping",
+                title: "Organizing Ships",
+                video: "",
+                minSecond: 40,
+                text:`
+                <p style="white-space: pre-wrap;"><em> As you are now climbing up the status later or whatever they call it, you should also keep mental notes. For example, instead of guessing what might bring 2 people together, pay attention to small details they drop in normal conversations, like, their shared hobbies / interests, schedules and free time, and their comfort levels. Keeping track of these in your head can help you bring them together by using these variables to your advantage.
+                
+                You can also map out a "pipeline" if you want. Rather than try to force everything in one day, spread your efforts across a few weeks. For example, putting them in a small, low-pressure setting on Day 1, like in just a table with some other small ammount of people. Then, a few days later, you can create an easy reason for them to interact again, like a shared group chat for a hangout or asking one to help the other with something small. Once they've talked a couple of times, pause your planning for a week or twop if they reach out to each other on their own. This is an example of what you could plan out if you wanted to.
+                
+                The easiest way to have a very your ship turn into a full on war with some dude on a roof with a sniper is if people find out what you are planning. Never make a litteral notes of what you're going to do. If someone finds it or takes a picture of it, it imediately feels weird and you're going to get canceled. You should also work solo, unless it is very serious and you really want another person to work with you.</em></p>
+                `
+            }
+        ],
+        quiz: [
+            {
+                q: "You are standing at a doorway doomscrolling, and you notice an old lady walking toward you, what should you do?",
+                options: ["Say hi", "Give her spare change", "Move out of the way", "Pull out a shotgun"],
+                answer: 2,
+                why: "It is part of common sense to move out of the way for the old lady to walk through."
+            },
+            {
+                q: "A lot of feedback is being recieved about a paycheck, what should you do?",
+                options: ["Flip them all off and walk away with dramatic explosions", "Pull out a machine gun", "Reject that pay raise", "Negotiate the pay raise", "Give them the pay raise"],
+                answer: 3,
+                why: "You should definetly listen to the feedback given to you, but you should also plan out that feedback and make sense of it before acting on anything."
+            },
+            {
+                q: "There is a toxic ship some rogue dude is forcing 2 pple together, what should you do?",
+                options: ["Recruit an army and confront em", "Negotiate", "Let it go, they're the superior here"],
+                answer: 0,
+                why: "There is no reason someone would need to force 2 people together, unless they are being threatened or something. If they're being threatened, this is out of your control and go tell an adult or whatever they say."
+            },
+            {
+                q: "You should plan out what you are going to do with your ship on a chart or callendar.",
+                options: ["True", "False"],
+                answer: 1,
+                why: "It is good to plan out your ship, but you should DEFINETLY NOT record it on a piece of paper or your phone because of discovery and security reasons, unless you are absolutely confident that you can keep it a secret and have put in security measures."
+            },
+            {
+                q: "Who is the Founder of The WingPeople Foundatin?",
+                options: ["Bobby Chen", "Lebron James", "Nguyen V. Ngo", "Charles Tran", "Tom Bobleson"],
+                answer: 2,
+                why: "You've better have gotten that right..."
             }
         ]
     }

@@ -12,11 +12,11 @@ https://dakiddo-eri.github.io/The-WingPeople-Foundation/#/
 [x] = done    [-] = partial   [ ] = nothing, nada
 
 - [-] Add logins
-- [-] Licenses!
+- [x] Licenses!
 - [ ] Worldwide system of WingPeople
 - [ ] Cool database + established officers
 - [x] Code of Conduct
-- [-] Courses courses courses!
+- [x] Courses courses courses!
 - [ ] Me being able to manage pple's licenses
 
 ##Cool pics
