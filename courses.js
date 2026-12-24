@@ -257,6 +257,7 @@ window.COURSES = [
         id: "leadership-war-stuff",
         title: "Leadership & War Stuff",
         blurb: "A cool course where you can become an officer and get a Class B license. Here, you will learn about leadership and civil war stuff.",
+        requires: "advanced-shipping",
         licenseClass: "B",
         passMark: 80,
         lessons: [
@@ -360,6 +361,7 @@ window.COURSES = [
         id: "final-exam",
         title: "Final Exam",
         blurb: "The Final Exam of Doom",
+        requires: "leadership-war-stuff",
         licenseClass: "A",
         passMark: 85,
         lessons: [

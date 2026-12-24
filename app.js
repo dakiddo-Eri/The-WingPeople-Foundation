@@ -31,7 +31,14 @@
   const isDone = (c, l) => doneList(c).includes(key(l)), allDone = c => c.lessons.every(l => isDone(c, l));
   const open = (c, i) => c.lessons.slice(0, i).every(l => isDone(c, l));
   const licOf = c => S.licenses.find(x => x.course === c.id && x.name === S.user?.name);
-  const needs = c => c.requires && course(c.requires) && !licOf(course(c.requires));
+  const prerequisites = c => {
+    const index = C.findIndex(x => x.id === c.id);
+    const previous = index > 0 ? C.slice(0, index) : [];
+    const explicit = c.requires ? course(c.requires) : null;
+    return [...previous, ...(explicit ? [explicit] : [])].filter((x, i, list) => x && list.findIndex(y => y.id === x.id) === i);
+  };
+  const missingPrerequisites = c => prerequisites(c).filter(x => !licOf(x));
+  const needs = c => missingPrerequisites(c).length > 0;
   const need = l => l.minSeconds ?? SITE.defaultMinSeconds ?? 60;
   const left = (c, l) => isDone(c, l) ? 0 : Math.max(0, need(l) - (S.spent[c.id + '/' + key(l)] || 0));
   const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
@@ -47,8 +54,8 @@
 
   const views = {
     home: () => `<h2 class="title">Our Courses</h2><p class="lede">${h(SITE.tagline)}</p>` + (C.map(c => {
-      const lk = needs(c), d = doneList(c).length;
-      return `<a class="card" href="#/course/${c.id}"><b>${h(c.title)}</b>${h(c.blurb)}<br><small>${lk ? 'Locked · earn the “' + h(course(c.requires).title) + '” license first' : d + ' of ' + c.lessons.length + ' lessons read' + (licOf(c) ? ' · License earned ❦' : '')}</small></a>`; }).join('') || '<p class="lede">No courses yet.</p>'),
+      const lk = needs(c), d = doneList(c).length, missing = missingPrerequisites(c)[0];
+      return `<a class="card" href="#/course/${c.id}"><b>${h(c.title)}</b>${h(c.blurb)}<br><small>${lk ? 'Locked · earn the “' + h(missing.title) + '” license first' : d + ' of ' + c.lessons.length + ' lessons read' + (licOf(c) ? ' · License earned ❦' : '')}</small></a>`; }).join('') || '<p class="lede">No courses yet.</p>'),
 
     signup: () => `<h2 class="title">Sign the Register</h2><p class="lede">Your name will be written on your license.</p>
       <form data-act="signup"><label>Your full name</label><input type="text" name="name" required maxlength="60" autofocus>
@@ -56,7 +63,10 @@
       <p class="small">Your progress is kept in this web browser on this device.</p>`,
 
     course: c => { const lic = licOf(c), quiz = quizList(c);
-      if (needs(c)) return `<p class="crumbs"><a href="#/">Courses</a> › ${h(c.title)}</p><h2 class="title">${h(c.title)}</h2><p class="note">This course is locked. First earn the license for “${h(course(c.requires).title)}”.</p><a class="btn" href="#/course/${c.requires}">Go to that course</a>`;
+      if (needs(c)) {
+        const missing = missingPrerequisites(c)[0];
+        return `<p class="crumbs"><a href="#/">Courses</a> › ${h(c.title)}</p><h2 class="title">${h(c.title)}</h2><p class="note">This course is locked. Complete “${h(missing.title)}” and earn its license first.</p><a class="btn" href="#/course/${missing.id}">Go to that course</a>`;
+      }
       return `<p class="crumbs"><a href="#/">Courses</a> › ${h(c.title)}</p><h2 class="title">${h(c.title)}</h2><p class="lede">${h(c.blurb)}</p>
       <h3>Lessons</h3><ul class="toc">${c.lessons.map((l, i) => `<li>${open(c, i) ? `<a href="#/course/${c.id}/lesson/${i}">${h(l.title)}</a>` : `<span class="locked">${h(l.title)} — finish the previous lesson first</span>`}${isDone(c, l) ? '<span class="tick">✓</span>' : ''}</li>`).join('')}</ul>
       <h3>Licensing Examination</h3>${lic ? `<p>You hold this license.</p><a class="btn" href="#/license/${lic.code}">View License</a>`
