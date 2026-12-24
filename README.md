@@ -4,6 +4,7 @@ This is the website for The WingPeople Foundation. The WingPeople Foundation is 
 ## Features
 - Cool licenses
 - Learn the art of shipping and join the cool cause!
+- Take 'The Final Exam' and wish you never had!
 
 ## Try here
 https://dakiddo-eri.github.io/The-WingPeople-Foundation/#/
@@ -18,6 +19,7 @@ https://dakiddo-eri.github.io/The-WingPeople-Foundation/#/
 - [x] Code of Conduct
 - [x] Courses courses courses!
 - [ ] Me being able to manage pple's licenses
+- [x] Final Exam
 
 ## Cool pics
 
